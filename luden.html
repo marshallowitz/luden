@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Luden — Antecipação de Créditos Trabalhistas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#F5F5F7;--bg2:#EDEEF2;--bg3:#E4E6EE;
+  --surface:#FFFFFF;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --text:#0B0B0F;--muted:#6B6E7A;--hint:#A0A3AD;
+  --blue:#1a5fc8;--blue-lt:#e8f0fc;--blue-md:#b3ccf5;--blue-dk:#103d85;
+  --green:#1a7a4a;--green-lt:#e6f5ee;
+  --warn:#b35c00;--warn-lt:#fef3e6;
+  --danger:#b52020;--danger-lt:#fdeaea;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --r-sm:8px;--r-md:12px;--r-lg:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65}
+
+/* NAV */
+nav{
+  background:rgba(245,245,247,0.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:58px;
+}
+.logo{font-family:var(--serif);font-size:1.35rem;letter-spacing:-0.01em;color:var(--text);cursor:pointer}
+.logo span{color:var(--blue);font-style:italic}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s;border:none;background:none;font-family:var(--sans)}
+.nav-link:hover{background:var(--bg2);color:var(--text)}
+.nav-cta{padding:7px 18px;border-radius:999px;font-size:13px;font-weight:500;background:var(--blue);color:#fff;cursor:pointer;border:none;font-family:var(--sans);transition:opacity .15s}
+.nav-cta:hover{opacity:.88}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{max-width:860px;margin:0 auto;padding:5rem 2rem 3rem;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-lt);color:var(--blue-dk);border:1px solid var(--blue-md);border-radius:999px;font-size:12px;font-weight:500;padding:5px 14px;margin-bottom:1.5rem}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:520px;margin:0 auto 2rem}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-primary{padding:12px 26px;border-radius:999px;font-size:15px;font-weight:500;background:var(--blue);color:#fff;border:none;cursor:pointer;font-family:var(--sans);transition:opacity .15s}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{padding:11px 24px;border-radius:999px;font-size:15px;font-weight:500;background:transparent;border:1px solid var(--border2);color:var(--text);cursor:pointer;font-family:var(--sans);transition:background .15s}
+.btn-ghost:hover{background:var(--bg2)}
+
+/* STATS */
+.stats{max-width:860px;margin:0 auto;padding:0 2rem 4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.stat{background:var(--surface);padding:1.5rem 1.75rem}
+.stat-num{font-family:var(--serif);font-size:2rem;color:var(--blue);line-height:1}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* SECTION */
+.section{max-width:860px;margin:0 auto;padding:4rem 2rem}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.section-header h2{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.5rem}
+.section-header p{color:var(--muted);font-size:14px;max-width:440px;margin:0 auto}
+
+/* COMO FUNCIONA — PERFIS */
+.perfis{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:3rem}
+.perfil-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem}
+.perfil-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:1rem}
+.perfil-tag.rec{background:var(--blue-lt);color:var(--blue-dk)}
+.perfil-tag.inv{background:var(--green-lt);color:var(--green)}
+.perfil-card h3{font-family:var(--serif);font-size:1.2rem;margin-bottom:.75rem}
+.perfil-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.perfil-steps{list-style:none;display:flex;flex-direction:column;gap:10px}
+.perfil-steps li{display:flex;gap:10px;font-size:13px;align-items:flex-start}
+.step-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-dot.blue{background:var(--blue-lt);color:var(--blue-dk)}
+.step-dot.green{background:var(--green-lt);color:var(--green)}
+
+/* FLUXO DINHEIRO */
+.fluxo{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;margin-bottom:1.5rem}
+.fluxo h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:1.25rem}
+.fluxo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center}
+.fluxo-box{background:var(--bg2);border-radius:var(--r-md);padding:.875rem 1rem;text-align:center}
+.fluxo-box .fb-label{font-size:11px;color:var(--hint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.fluxo-box .fb-val{font-size:13px;font-weight:500;color:var(--text)}
+.fluxo-box .fb-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.fluxo-arrow{text-align:center;font-size:18px;color:var(--blue-md)}
+.fluxo-nota{font-size:12px;color:var(--muted);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);line-height:1.55}
+
+/* RISCOS EXPLICADOS */
+.riscos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.risco-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:1.25rem}
+.risco-card .r-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--hint);margin-bottom:.5rem}
+.risco-card .r-title{font-size:14px;font-weight:500;margin-bottom:.4rem}
+.risco-card .r-text{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* CTA BANNER */
+.cta-banner{max-width:860px;margin:0 auto 5rem;padding:0 2rem}
+.cta-inner{background:var(--blue);border-radius:var(--r-lg);padding:3rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.cta-inner h2{font-family:var(--serif);font-size:1.8rem;color:#fff;line-height:1.2}
+.cta-inner p{color:rgba(255,255,255,.75);font-size:14px;margin-top:6px}
+.btn-white{padding:12px 26px;border-radius:999px;font-size:15px;font-weight:500;background:#fff;color:var(--blue-dk);border:none;cursor:pointer;font-family:var(--sans);white-space:nowrap;transition:opacity .15s}
+.btn-white:hover{opacity:.9}
+
+/* CALC */
+.calc-wrap{max-width:680px;margin:0 auto;padding:3rem 1.5rem 5rem}
+.calc-hero{margin-bottom:2rem}
+.calc-hero h1{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.4rem}
+.calc-hero p{color:var(--muted);font-size:14px}
+.calc-tabs{display:flex;gap:4px;background:var(--bg2);border-radius:999px;padding:4px;width:fit-content;margin-bottom:2rem}
+.calc-tab{padding:7px 20px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;border:none;background:none;font-family:var(--sans)}
+.calc-tab.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem;margin-bottom:1rem}
+.card-label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);margin-bottom:1.25rem}
+
+.field{margin-bottom:1.5rem}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input[type="number"]{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r-sm);color:var(--text);font-family:var(--sans);font-size:15px;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--blue)}
+
+/* FATOR REDUÇÃO */
+.fator-box{background:var(--warn-lt);border:1px solid rgba(179,92,0,.2);border-radius:var(--r-md);padding:1rem 1.25rem;margin-top:10px;font-size:13px;line-height:1.55}
+.fator-box strong{color:var(--warn);display:block;margin-bottom:3px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.fator-valores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.75rem}
+.fator-item{background:var(--surface);border-radius:var(--r-sm);padding:.75rem 1rem;border:1px solid var(--border)}
+.fator-item .fi-label{font-size:11px;color:var(--hint);margin-bottom:2px}
+.fator-item .fi-val{font-size:15px;font-weight:500;color:var(--text)}
+.fator-item .fi-val.blue{color:var(--blue)}
+
+.pill-group{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:7px 15px;border-radius:999px;cursor:pointer;font-size:13px;border:1px solid var(--border2);color:var(--muted);transition:all .15s;background:var(--surface)}
+.pill:hover{color:var(--text);border-color:rgba(0,0,0,.25)}
+.pill.sel{background:var(--blue-lt);color:var(--blue-dk);border-color:var(--blue-md);font-weight:500}
+
+.slider-wrap{display:flex;align-items:center;gap:12px}
+.slider-wrap input[type=range]{flex:1;-webkit-appearance:none;height:4px;background:var(--bg3);border-radius:2px;outline:none;border:none}
+.slider-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+.slider-val{font-size:14px;font-weight:500;min-width:56px;text-align:right;color:var(--text)}
+
+/* INVEST FLUXO BOX */
+.invest-fluxo{background:var(--blue-lt);border:1px solid var(--blue-md);border-radius:var(--r-md);padding:1.25rem;margin-bottom:1.5rem}
+.invest-fluxo h4{font-size:13px;font-weight:500;color:var(--blue-dk);margin-bottom:.75rem}
+.invest-fluxo p{font-size:13px;color:var(--blue-dk);line-height:1.6;opacity:.85}
+.invest-fluxo .if-steps{display:flex;flex-direction:column;gap:6px;margin-top:.75rem}
+.invest-fluxo .if-step{display:flex;gap:8px;font-size:12px;color:var(--blue-dk);align-items:flex-start}
+.if-num{background:var(--blue);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;margin-top:1px}
+
+/* RESULT */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.metric{background:var(--bg);border-radius:var(--r-md);padding:1rem 1.25rem;border:1px solid var(--border)}
+.metric .mlabel{font-size:11px;color:var(--hint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.metric .mval{font-family:var(--serif);font-size:1.6rem;color:var(--text)}
+.metric .mval.good{color:var(--green)}.metric .mval.warn{color:var(--warn)}.metric .mval.bad{color:var(--danger)}
+.metric .msub{font-size:12px;color:var(--muted);margin-top:2px}
+
+.risk-bar-wrap{margin:.75rem 0}
+.risk-bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}
+.risk-bar-bg{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.risk-bar-fill{height:100%;border-radius:3px;transition:width .5s ease}
+
+.verdict{border-radius:var(--r-md);padding:1rem 1.25rem;font-size:14px;line-height:1.55;margin-bottom:1rem}
+.verdict.go{background:var(--green-lt);border:1px solid rgba(26,122,74,.2)}
+.verdict.go strong{color:var(--green)}
+.verdict.caution{background:var(--warn-lt);border:1px solid rgba(179,92,0,.2)}
+.verdict.caution strong{color:var(--warn)}
+.verdict.stop{background:var(--danger-lt);border:1px solid rgba(181,32,32,.2)}
+.verdict.stop strong{color:var(--danger)}
+.verdict strong{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+
+.disclaimer{font-size:12px;color:var(--hint);line-height:1.6;padding:1rem;background:var(--bg2);border-radius:var(--r-sm);border-left:3px solid var(--border2);margin-top:1.5rem}
+.divider{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+.calc-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 24px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;border:none;background:var(--blue);color:#fff;font-family:var(--sans);transition:opacity .15s}
+.calc-btn:hover{opacity:.88}
+
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:13px;color:var(--hint)}
+footer span{color:var(--blue)}
+
+@media(max-width:640px){
+  .stats,.perfis,.fluxo-grid,.riscos-grid,.result-grid{grid-template-columns:1fr}
+  .fluxo-arrow{transform:rotate(90deg)}
+  nav{padding:0 1rem}
+  .hero{padding:3rem 1rem 2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">Lu<span>den</span></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="showPage('home')">Início</button>
+    <button class="nav-link" onclick="showPage('como-funciona')">Como funciona</button>
+    <button class="nav-cta" onclick="showPage('calculadora')">Simular agora</button>
+  </div>
+</nav>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">Litigation finance para o Brasil</div>
+    <h1>Seu crédito trabalhista <em>agora,</em> sem esperar anos</h1>
+    <p>Conectamos trabalhadores com créditos judiciais a investidores qualificados. Você cede parte do valor e recebe o restante em dias, não em anos.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('calculadora');setCalcTab('vendedor')">Sou reclamante — simular oferta</button>
+      <button class="btn-ghost" onclick="showPage('calculadora');setCalcTab('investidor')">Sou investidor</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">113M</div><div class="stat-label">processos ativos no judiciário brasileiro</div></div>
+    <div class="stat"><div class="stat-num">4–7 anos</div><div class="stat-label">tempo médio de resolução trabalhista</div></div>
+    <div class="stat"><div class="stat-num">R$ 200B+</div><div class="stat-label">em créditos trabalhistas aguardando pagamento</div></div>
+  </div>
+
+  <div class="cta-banner" style="margin-top:2rem">
+    <div class="cta-inner">
+      <div>
+        <h2>Quanto você pode receber agora?</h2>
+        <p>Simulação gratuita, sem compromisso, em menos de 2 minutos.</p>
+      </div>
+      <button class="btn-white" onclick="showPage('calculadora');setCalcTab('vendedor')">Simular gratuitamente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ COMO FUNCIONA ════════════════ -->
+<div class="page" id="page-como-funciona">
+  <div class="section">
+    <div class="section-header">
+      <h2>Como funciona a Luden</h2>
+      <p>Entenda o processo para os dois lados da operação</p>
+    </div>
+
+    <div class="perfis">
+      <!-- RECLAMANTE -->
+      <div class="perfil-card">
+        <span class="perfil-tag rec">Para reclamantes</span>
+        <h3>Você tem um crédito trabalhista parado na Justiça</h3>
+        <p>Processos trabalhistas podem levar de 4 a 7 anos para terminar. A Luden permite que você receba uma parte desse valor agora, cedendo legalmente seu crédito a um investidor.</p>
+        <ul class="perfil-steps">
+          <li><span class="step-dot blue">1</span><span>Você simula a oferta informando sua causa, fase e valor pedido na reclamação</span></li>
+          <li><span class="step-dot blue">2</span><span>Nossa equipe jurídica analisa o processo e emite uma oferta definitiva em até 10 dias</span></li>
+          <li><span class="step-dot blue">3</span><span>Você assina a cessão de crédito por escritura pública e recebe o valor em 3 dias úteis</span></li>
+          <li><span class="step-dot blue">4</span><span>O investidor passa a acompanhar o processo — você não precisa fazer mais nada</span></li>
+        </ul>
+      </div>
+
+      <!-- INVESTIDOR -->
+      <div class="perfil-card">
+        <span class="perfil-tag inv">Para investidores</span>
+        <h3>Você investe em créditos com retorno acima do mercado</h3>
+        <p>Ao adquirir créditos judiciais trabalhistas com desconto, você recebe o valor integral quando o processo é encerrado. O retorno vem do spread entre o que você pagou e o que o devedor pagará.</p>
+        <ul class="perfil-steps">
+          <li><span class="step-dot green">1</span><span>Você cadastra seu perfil e define o volume, ticket médio e tolerância a risco</span></li>
+          <li><span class="step-dot green">2</span><span>Recebe causas curadas pela nossa equipe jurídica, com score de probabilidade de ganho</span></li>
+          <li><span class="step-dot green">3</span><span>Aprova as causas de interesse e deposita o valor da oferta — a cessão é formalizada</span></li>
+          <li><span class="step-dot green">4</span><span>Quando o processo encerra, você recebe o valor integral diretamente na conta</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FLUXO DO DINHEIRO -->
+    <div class="fluxo">
+      <h3>Como o dinheiro flui na operação</h3>
+      <div class="fluxo-grid">
+        <div class="fluxo-box">
+          <div class="fb-label">Investidor</div>
+          <div class="fb-val">deposita R$ 35k</div>
+          <div class="fb-sub">70% do valor realista</div>
+        </div>
+        <div class="fluxo-arrow">→</div>
+        <div class="fluxo-box">
+          <div class="fb-label">Reclamante</div>
+          <div class="fb-val">recebe R$ 35k</div>
+          <div class="fb-sub">agora, com liquidez</div>
+        </div>
+        <div class="fluxo-box" style="background:var(--blue-lt);border:1px solid var(--blue-md)">
+          <div class="fb-label" style="color:var(--blue-dk)">Após o processo</div>
+          <div class="fb-val" style="color:var(--blue-dk)">investidor recebe R$ 50k</div>
+          <div class="fb-sub" style="color:var(--blue)">retorno de 43% no período</div>
+        </div>
+      </div>
+      <p class="fluxo-nota">
+        <strong>Importante:</strong> o valor de referência não é o que foi pedido na reclamação, mas o que historicamente é pago em causas semelhantes — em média 30 a 50% do valor pedido. Pedidos de R$ 150 mil frequentemente resultam em pagamentos de R$ 40 a 60 mil após negociação e sentença. A Luden apresenta sempre o valor realista, não o valor pedido, para evitar expectativas incorretas de ambos os lados.
+      </p>
+    </div>
+
+    <!-- RISCOS EXPLICADOS -->
+    <div class="section-header" style="text-align:left;margin-bottom:1rem">
+      <h2>Os riscos que monitoramos</h2>
+      <p>Para o investidor, três dimensões de risco determinam a qualidade de um portfólio</p>
+    </div>
+    <div class="riscos-grid">
+      <div class="risco-card">
+        <div class="r-label">Risco 1</div>
+        <div class="r-title">Concentração</div>
+        <div class="r-text">Quanto menos causas no portfólio, maior o impacto de uma perda individual. Um portfólio saudável tem no mínimo 15 causas — cada uma representa no máximo 7% do capital total.</div>
+      </div>
+      <div class="risco-card">
+        <div class="r-label">Risco 2</div>
+        <div class="r-title">Prazo e liquidez</div>
+        <div class="r-text">Capital investido em causas iniciais pode ficar preso por 4 a 6 anos. Causas em execução resolvem em meses. O mix de fases define quando o dinheiro retorna — e a que custo de oportunidade.</div>
+      </div>
+      <div class="risco-card">
+        <div class="r-label">Risco 3</div>
+        <div class="r-title">Jurídico e mérito</div>
+        <div class="r-text">Cada tipo de causa tem uma taxa histórica de êxito diferente. Verbas rescisórias têm ~82% de conversão no TST. Reconhecimento de vínculo fica em ~55%. O investidor precisa conhecer esse número antes de comprar.</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-primary" onclick="showPage('calculadora')">Ir para a calculadora →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ CALCULADORA ════════════════ -->
+<div class="page" id="page-calculadora">
+<div class="calc-wrap">
+  <div class="calc-hero">
+    <h1>Calculadora de oferta</h1>
+    <p>Simulação indicativa baseada em dados históricos do TST e CSJT.</p>
+  </div>
+
+  <div class="calc-tabs">
+    <button class="calc-tab active" id="tab-vendedor" onclick="setCalcTab('vendedor')">Sou reclamante</button>
+    <button class="calc-tab" id="tab-investidor" onclick="setCalcTab('investidor')">Sou investidor</button>
+  </div>
+
+  <!-- ── RECLAMANTE ── -->
+  <div id="calc-vendedor">
+    <div class="card">
+      <div class="card-label">Sobre sua causa</div>
+
+      <div class="field">
+        <label>Tipo de reclamação</label>
+        <div class="pill-group">
+          <div class="pill" onclick="vPick('tipo','verbas',this)">Verbas rescisórias</div>
+          <div class="pill" onclick="vPick('tipo','horas',this)">Horas extras / noturno</div>
+          <div class="pill" onclick="vPick('tipo','acidente',this)">Acidente / dano moral</div>
+          <div class="pill" onclick="vPick('tipo','vinculo',this)">Reconhecimento de vínculo</div>
+          <div class="pill" onclick="vPick('tipo','assedio',this)">Assédio / discriminação</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Valor pedido na reclamação (R$)</label>
+        <input type="number" id="v-valor" placeholder="ex: 120000" min="1000" oninput="calcV()"/>
+        <div id="fator-box" style="display:none" class="fator-box">
+          <strong>Por que o valor real é menor</strong>
+          Na maioria dos processos trabalhistas, os advogados pedem valores estrategicamente altos — multas, horas extras acumuladas, danos morais máximos. Na prática, juízes e acordos resultam em pagamentos muito menores. A Luden usa o <strong>valor realista histórico</strong> para calcular sua oferta, não o valor pedido.
+          <div class="fator-valores">
+            <div class="fator-item">
+              <div class="fi-label">Valor pedido</div>
+              <div class="fi-val" id="v-pedido">—</div>
+            </div>
+            <div class="fator-item">
+              <div class="fi-label">Valor realista estimado</div>
+              <div class="fi-val blue" id="v-realista">—</div>
+            </div>
+            <div class="fator-item">
+              <div class="fi-label">Taxa de conversão histórica</div>
+              <div class="fi-val" id="v-taxa">—</div>
+            </div>
+            <div class="fator-item">
+              <div class="fi-label">Base de cálculo da oferta</div>
+              <div class="fi-val blue" id="v-base">valor realista</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Fase processual atual</label>
+        <div class="pill-group">
+          <div class="pill" onclick="vPick('fase','pre',this)">Pré-ajuizamento</div>
+          <div class="pill" onclick="vPick('fase','ajuizada',this)">Ajuizada / aguardando audiência</div>
+          <div class="pill" onclick="vPick('fase','pos',this)">Após audiência</div>
+          <div class="pill" onclick="vPick('fase','sentenca',this)">Sentença favorável</div>
+          <div class="pill" onclick="vPick('fase','execucao',this)">Em execução</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Urgência financeira</label>
+        <div class="pill-group">
+          <div class="pill" onclick="vPick('urgencia','alta',this)">Urgente</div>
+          <div class="pill" onclick="vPick('urgencia','media',this)">Moderada</div>
+          <div class="pill" onclick="vPick('urgencia','baixa',this)">Tranquila</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Documentação disponível <span style="color:var(--hint);font-size:12px">(selecione todas que possui)</span></label>
+        <div class="pill-group">
+          <div class="pill" onclick="vToggle('docs','ctps',this)">CTPS / contrato</div>
+          <div class="pill" onclick="vToggle('docs','holerites',this)">Holerites</div>
+          <div class="pill" onclick="vToggle('docs','processo',this)">Número do processo</div>
+          <div class="pill" onclick="vToggle('docs','advogado',this)">Advogado constituído</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="v-result" style="display:none">
+      <div class="card">
+        <div class="card-label">Simulação de oferta</div>
+        <div class="result-grid">
+          <div class="metric">
+            <div class="mlabel">Oferta estimada</div>
+            <div class="mval good" id="v-oferta">—</div>
+            <div class="msub" id="v-desc">—</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Probabilidade de ganho</div>
+            <div class="mval" id="v-prob">—</div>
+            <div class="msub" id="v-prob-sub">—</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Prazo para depósito</div>
+            <div class="mval" id="v-prazo">—</div>
+            <div class="msub">dias úteis após análise</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Score da causa</div>
+            <div class="mval" id="v-score">—</div>
+            <div class="msub">de 100 pontos</div>
+          </div>
+        </div>
+        <div class="risk-bar-wrap">
+          <div class="risk-bar-label"><span>Risco alto</span><span>Risco baixo</span></div>
+          <div class="risk-bar-bg"><div class="risk-bar-fill" id="v-bar" style="width:0%"></div></div>
+        </div>
+        <div class="verdict" id="v-verdict"></div>
+        <button class="calc-btn" onclick="alert('Aqui o reclamante enviaria documentos e entraria na fila de análise jurídica.')">Solicitar análise completa →</button>
+      </div>
+      <div class="disclaimer">Esta simulação é meramente indicativa e não constitui oferta vinculante. O valor definitivo depende de análise jurídica completa. A cessão de crédito judicial é regulada pelo art. 286 do Código Civil e pela jurisprudência do TST.</div>
+    </div>
+  </div>
+
+  <!-- ── INVESTIDOR ── -->
+  <div id="calc-investidor" style="display:none">
+
+    <div class="invest-fluxo">
+      <h4>Como seu dinheiro trabalha na Luden</h4>
+      <p>Você compra créditos trabalhistas com desconto. Quando o processo termina, o devedor paga o valor integral — e esse valor vai para você, não mais para o reclamante original.</p>
+      <div class="if-steps">
+        <div class="if-step"><span class="if-num">1</span><span>Você deposita capital na plataforma e define seu perfil (ticket, risco, prazo)</span></div>
+        <div class="if-step"><span class="if-num">2</span><span>Recebe causas curadas com score jurídico — aprova ou rejeita cada uma individualmente</span></div>
+        <div class="if-step"><span class="if-num">3</span><span>Para cada causa aprovada, o valor da oferta é transferido ao reclamante via escritura de cessão</span></div>
+        <div class="if-step"><span class="if-num">4</span><span>Ao término do processo, o pagamento do devedor (empresa) é redirecionado integralmente à sua conta</span></div>
+        <div class="if-step"><span class="if-num">5</span><span>Seu retorno é o spread: você pagou R$ 35k, recebeu R$ 50k — 43% de retorno no período</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Parâmetros do investimento</div>
+
+      <div class="field">
+        <label>Capital disponível para investir (R$)</label>
+        <input type="number" id="i-capital" placeholder="ex: 500000" oninput="calcI()"/>
+      </div>
+
+      <div class="field">
+        <label>Ticket médio por causa (R$) <span style="color:var(--hint);font-size:12px">— valor realista, não o pedido na reclamação</span></label>
+        <input type="number" id="i-ticket" placeholder="ex: 40000" oninput="calcI()"/>
+      </div>
+
+      <div class="field">
+        <label>Desconto médio aplicado sobre o valor realista da causa</label>
+        <div class="slider-wrap">
+          <input type="range" id="i-desc" min="15" max="55" step="1" value="30" oninput="upd('i-desc','i-desc-out','%');calcI()"/>
+          <span class="slider-val" id="i-desc-out">30%</span>
+        </div>
+        <p style="font-size:12px;color:var(--hint);margin-top:6px">Exemplo: causa com valor realista de R$ 50k, desconto de 30% → você paga R$ 35k e recebe R$ 50k ao término</p>
+      </div>
+
+      <div class="field">
+        <label>Perfil de risco do portfólio</label>
+        <div class="pill-group">
+          <div class="pill" onclick="iPick('mix','conservador',this)">Conservador — execução e sentença</div>
+          <div class="pill" onclick="iPick('mix','moderado',this)">Moderado — mix balanceado</div>
+          <div class="pill" onclick="iPick('mix','agressivo',this)">Agressivo — fase inicial</div>
+        </div>
+        <p style="font-size:12px;color:var(--hint);margin-top:8px">Conservador = mais seguro, retorno menor e prazo mais curto. Agressivo = mais incerto, retorno potencialmente maior, prazo mais longo.</p>
+      </div>
+
+      <div class="field">
+        <label>Prazo médio esperado de resolução</label>
+        <div class="slider-wrap">
+          <input type="range" id="i-prazo" min="6" max="60" step="6" value="24" oninput="upd('i-prazo','i-prazo-out',' meses');calcI()"/>
+          <span class="slider-val" id="i-prazo-out">24 meses</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Taxa de inadimplência / causas perdidas estimada</label>
+        <div class="slider-wrap">
+          <input type="range" id="i-inad" min="5" max="40" step="1" value="18" oninput="upd('i-inad','i-inad-out','%');calcI()"/>
+          <span class="slider-val" id="i-inad-out">18%</span>
+        </div>
+        <p style="font-size:12px;color:var(--hint);margin-top:6px">Inclui causas que perdem no mérito e casos onde a empresa não consegue pagar. Portfólios conservadores tipicamente ficam entre 10–15%.</p>
+      </div>
+    </div>
+
+    <div id="i-result" style="display:none">
+      <div class="card">
+        <div class="card-label">Projeção do portfólio</div>
+        <div class="result-grid">
+          <div class="metric">
+            <div class="mlabel">Retorno líquido esperado</div>
+            <div class="mval good" id="i-ret">—</div>
+            <div class="msub" id="i-ret-sub">—</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">TIR anualizada</div>
+            <div class="mval" id="i-tir">—</div>
+            <div class="msub">após perdas estimadas</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Causas no portfólio</div>
+            <div class="mval" id="i-n">—</div>
+            <div class="msub" id="i-n-sub">—</div>
+          </div>
+          <div class="metric">
+            <div class="mlabel">Perda máxima estimada</div>
+            <div class="mval" id="i-perda">—</div>
+            <div class="msub">cenário adverso (stress)</div>
+          </div>
+        </div>
+
+        <hr class="divider"/>
+        <div class="card-label">Análise de risco por dimensão</div>
+
+        <div class="risk-bar-wrap">
+          <div class="risk-bar-label">
+            <span>Concentração <span style="color:var(--hint);font-size:11px">— impacto de uma perda individual</span></span>
+            <span id="l-conc">—</span>
+          </div>
+          <div class="risk-bar-bg"><div class="risk-bar-fill" id="rb1" style="width:0%"></div></div>
+        </div>
+        <div class="risk-bar-wrap">
+          <div class="risk-bar-label">
+            <span>Prazo / liquidez <span style="color:var(--hint);font-size:11px">— custo de oportunidade do capital</span></span>
+            <span id="l-prazo">—</span>
+          </div>
+          <div class="risk-bar-bg"><div class="risk-bar-fill" id="rb2" style="width:0%"></div></div>
+        </div>
+        <div class="risk-bar-wrap">
+          <div class="risk-bar-label">
+            <span>Jurídico / mérito <span style="color:var(--hint);font-size:11px">— incerteza sobre o resultado da causa</span></span>
+            <span id="l-jur">—</span>
+          </div>
+          <div class="risk-bar-bg"><div class="risk-bar-fill" id="rb3" style="width:0%"></div></div>
+        </div>
+
+        <div class="verdict" id="i-verdict" style="margin-top:1rem"></div>
+        <button class="calc-btn" onclick="alert('Aqui o investidor cadastraria seu perfil e receberia causas elegíveis para análise.')">Ver causas disponíveis →</button>
+      </div>
+      <div class="disclaimer">Projeções baseadas em dados históricos do TST e CSJT. Rentabilidade passada não garante resultados futuros. Investimento em créditos judiciais envolve risco de perda total do capital por causa. Consulte assessor financeiro e jurídico antes de investir.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer>&copy; 2025 <span>Luden</span> — Antecipação de créditos judiciais trabalhistas.</footer>
+
+<script>
+var vS={tipo:null,fase:null,urgencia:null,docs:[]};
+var iS={mix:null};
+
+var tProb={verbas:.82,horas:.74,acidente:.62,vinculo:.55,assedio:.58};
+var tConv={verbas:.48,horas:.40,acidente:.35,vinculo:.42,assedio:.38};
+var tConvLabel={verbas:'~48% do valor pedido',horas:'~40% do valor pedido',acidente:'~35% do valor pedido',vinculo:'~42% do valor pedido',assedio:'~38% do valor pedido'};
+var fProb={pre:.42,ajuizada:.52,pos:.63,sentenca:.76,execucao:.90};
+var fPrazo={pre:'15–25',ajuizada:'10–20',pos:'7–15',sentenca:'5–10',execucao:'3–7'};
+var uBonus={alta:0,media:.03,baixa:.05};
+var mProb={conservador:.82,moderado:.67,agressivo:.50};
+var mJur={conservador:20,moderado:40,agressivo:65};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function setCalcTab(t){
+  showPage('calculadora');
+  document.getElementById('calc-vendedor').style.display=t==='vendedor'?'block':'none';
+  document.getElementById('calc-investidor').style.display=t==='investidor'?'block':'none';
+  document.getElementById('tab-vendedor').classList.toggle('active',t==='vendedor');
+  document.getElementById('tab-investidor').classList.toggle('active',t==='investidor');
+}
+
+function vPick(k,v,el){
+  el.closest('.pill-group').querySelectorAll('.pill').forEach(function(p){p.classList.remove('sel')});
+  el.classList.add('sel');
+  vS[k]=v; calcV();
+}
+function vToggle(k,v,el){
+  el.classList.toggle('sel');
+  var i=vS.docs.indexOf(v);
+  if(i>-1)vS.docs.splice(i,1);else vS.docs.push(v);
+  calcV();
+}
+function iPick(k,v,el){
+  el.closest('.pill-group').querySelectorAll('.pill').forEach(function(p){p.classList.remove('sel')});
+  el.classList.add('sel');
+  iS[k]=v; calcI();
+}
+function upd(id,out,suf){document.getElementById(out).textContent=document.getElementById(id).value+suf}
+
+function fmt(n){return'R$ '+Math.round(n).toLocaleString('pt-BR')}
+
+function calcV(){
+  var pedido=parseInt(document.getElementById('v-valor').value)||0;
+  var fb=document.getElementById('fator-box');
+
+  if(pedido>=5000 && vS.tipo){
+    var conv=tConv[vS.tipo]||.40;
+    var realista=Math.round(pedido*conv);
+    fb.style.display='block';
+    document.getElementById('v-pedido').textContent=fmt(pedido);
+    document.getElementById('v-realista').textContent=fmt(realista);
+    document.getElementById('v-taxa').textContent=tConvLabel[vS.tipo]||'~40%';
+  } else {
+    fb.style.display='none';
+  }
+
+  if(!vS.tipo||!vS.fase||pedido<5000){document.getElementById('v-result').style.display='none';return}
+
+  var conv=tConv[vS.tipo]||.40;
+  var realista=pedido*conv;
+  var prob=tProb[vS.tipo]*.55+fProb[vS.fase]*.45;
+  var bonus=(uBonus[vS.urgencia]||0)+vS.docs.length*.012;
+  var pct=Math.min(.75,prob+bonus);
+  var oferta=Math.round(realista*pct);
+  var descPct=Math.round((1-pct)*100);
+  var score=Math.round(prob*100);
+
+  document.getElementById('v-oferta').textContent=fmt(oferta);
+  document.getElementById('v-desc').textContent=descPct+'% de desconto pelo adiantamento';
+  document.getElementById('v-prob').textContent=Math.round(prob*100)+'%';
+  document.getElementById('v-prob').className='mval '+(prob>=.70?'good':prob>=.55?'warn':'bad');
+  document.getElementById('v-prob-sub').textContent=prob>=.70?'Alta — histórico favorável':prob>=.55?'Moderada — depende da prova':'Baixa — risco elevado';
+  document.getElementById('v-prazo').textContent=fPrazo[vS.fase]||'10–20';
+  document.getElementById('v-score').textContent=score+' pts';
+  document.getElementById('v-score').className='mval '+(score>=70?'good':score>=55?'warn':'bad');
+
+  var bar=document.getElementById('v-bar');
+  bar.style.width=score+'%';
+  bar.style.background=score>=70?'var(--green)':score>=55?'var(--warn)':'var(--danger)';
+
+  var vd=document.getElementById('v-verdict');
+  if(prob>=.70){
+    vd.className='verdict go';
+    vd.innerHTML='<strong>Causa elegível — alta probabilidade de aprovação</strong>Score e fase indicam risco baixo. A oferta é calculada sobre o valor realista estimado ('+fmt(realista)+'), não sobre o valor pedido na reclamação ('+fmt(pedido)+').';
+  }else if(prob>=.55){
+    vd.className='verdict caution';
+    vd.innerHTML='<strong>Causa elegível — análise adicional recomendada</strong>Probabilidade moderada pode reduzir a oferta. Documentação completa aumenta o score. Lembre: a oferta é sobre o valor realista ('+fmt(realista)+'), não sobre o valor pedido.';
+  }else{
+    vd.className='verdict stop';
+    vd.innerHTML='<strong>Documentação reforçada necessária</strong>O perfil atual indica risco elevado. Recomendamos constituir advogado e reunir toda a documentação antes de solicitar análise formal.';
+  }
+  document.getElementById('v-result').style.display='block';
+}
+
+function calcI(){
+  var cap=parseInt(document.getElementById('i-capital').value)||0;
+  var tkt=parseInt(document.getElementById('i-ticket').value)||0;
+  var desc=parseInt(document.getElementById('i-desc').value)/100;
+  var prazo=parseInt(document.getElementById('i-prazo').value)||24;
+  var inad=parseInt(document.getElementById('i-inad').value)/100;
+
+  if(cap<10000||tkt<5000){
+    document.getElementById('i-result').style.display='none';
+    return;
+  }
+
+  var n=Math.max(1,Math.floor(cap/tkt));
+  var pg=mProb[iS.mix]||.67;
+  var jurRisk=mJur[iS.mix]||40;
+  var retB=desc/(1-desc);
+  var retL=retB*(1-inad)*pg;
+  var anos=Math.max(0.5,prazo/12);
+  var tir=(Math.pow(1+retL,1/anos)-1)*100;
+  var perda=Math.round(cap*inad*1.3);
+  var ret=Math.round(cap*retL);
+
+  document.getElementById('i-ret').textContent=fmt(ret);
+  document.getElementById('i-ret-sub').textContent=(retL*100).toFixed(1)+'% sobre o capital investido';
+  document.getElementById('i-tir').textContent=tir.toFixed(1)+'% a.a.';
+  document.getElementById('i-tir').className='mval '+(tir>=20?'good':tir>=12?'warn':'bad');
+  document.getElementById('i-n').textContent=n;
+  document.getElementById('i-n-sub').textContent=n>=15?'diversificação adequada':n>=5?'diversificação moderada':'concentração elevada — risco alto';
+  document.getElementById('i-perda').textContent=fmt(perda);
+
+  var conc=n<5?85:n<15?55:25;
+  var prz=prazo>36?70:prazo>18?45:30;
+  setBar('rb1','l-conc',conc);
+  setBar('rb2','l-prazo',prz);
+  setBar('rb3','l-jur',jurRisk);
+
+  var med=(conc+prz+jurRisk)/3;
+  var mixLabel=iS.mix?('perfil '+iS.mix):'perfil moderado (padrão)';
+  var iv=document.getElementById('i-verdict');
+  if(med<40){
+    iv.className='verdict go';
+    iv.innerHTML='<strong>Portfólio equilibrado — risco controlado</strong>Boa diversificação com '+n+' causas, prazo adequado e '+mixLabel+'. TIR projetada de '+tir.toFixed(1)+'% a.a. está acima de benchmarks tradicionais de crédito privado.';
+  }else if(med<60){
+    iv.className='verdict caution';
+    iv.innerHTML='<strong>Portfólio viável — atenção à concentração</strong>Aumentar o número de causas ou priorizar fases mais avançadas pode melhorar o perfil risco-retorno. Com '+n+' causas, uma perda individual impacta ~'+(Math.round(100/n))+'% do portfólio.';
+  }else{
+    iv.className='verdict stop';
+    iv.innerHTML='<strong>Risco elevado — revisão recomendada</strong>Concentração ou exposição jurídica acima do ideal. Considere aumentar o capital total, reduzir o ticket médio por causa ou migrar para '+mixLabel+' mais conservador.';
+  }
+  document.getElementById('i-result').style.display='block';
+}
+
+function setBar(id,lid,pct){
+  var el=document.getElementById(id);
+  el.style.width=pct+'%';
+  el.style.background=pct>60?'var(--danger)':pct>35?'var(--warn)':'var(--green)';
+  document.getElementById(lid).textContent=pct>60?'Alto':pct>35?'Moderado':'Baixo';
+}
+
+window.addEventListener('DOMContentLoaded',function(){
+  upd('i-desc','i-desc-out','%');
+  upd('i-prazo','i-prazo-out',' meses');
+  upd('i-inad','i-inad-out','%');
+});
+</script>
+</body>
+</html>
